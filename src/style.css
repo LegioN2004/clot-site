@@ -23,6 +23,15 @@ em{color:var(--red)}
 .primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.78rem 1.15rem;font-weight:700;font-size:.94rem}
 .primary{background:var(--red);color:#210a0b;border:1px solid var(--red);border-radius:5px}
 .primary:hover{background:#ff8580;color:#210a0b}
+.scope{margin:0;border:1px solid #693137;background:#1b0c0e;border-radius:7px;overflow:hidden;color:#d69b9e;font-size:.75rem;letter-spacing:.08em}
+.instrument,figcaption{padding:.8rem 1.05rem;background:#271215}
+.instrument{border-bottom:1px solid var(--edge);color:#ff9295}
+figcaption{border-top:1px solid var(--edge);align-items:center}
+.field{position:relative;background:radial-gradient(ellipse,#681c26aa,transparent 66%),linear-gradient(#76353b21 1px,transparent 1px),linear-gradient(90deg,#76353b21 1px,transparent 1px);background-size:auto,24px 24px,24px 24px}
+canvas{display:block;width:100%;height:auto}
+.cross{position:absolute;color:#ce686f;font-size:1.25rem;line-height:1}
+.c1{left:6%;top:8%}.c2{right:6%;bottom:8%}
+.scale{border-bottom:2px solid #c36b71;font-size:.72rem;padding-bottom:2px}
 .engines{border-block:1px solid var(--edge);padding:1.5rem 0;color:#ddc5c4;font-size:1rem;font-weight:650}
 .mono{font-size:.75rem;letter-spacing:.12em;font-weight:500}
 .engines .mono{color:#b98e91}
