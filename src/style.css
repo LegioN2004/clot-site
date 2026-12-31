@@ -38,6 +38,13 @@ canvas{display:block;width:100%;height:auto}
 .lab,.build{padding:4.7rem 0;border-bottom:1px solid var(--edge);scroll-margin-top:1rem}
 .kicker{color:#ff8f94}
 h2{font-size:clamp(3rem,5vw,5rem);line-height:1;margin:1rem 0 2.1rem}
+.labgrid{grid-template-columns:1fr 1fr;gap:8%;align-items:start}
+button{border:1px solid var(--edge);border-radius:4px;color:#e2c7c6;cursor:pointer;padding:.38rem .7rem;font-size:.85rem}
+button[aria-pressed=true],button:hover{color:#ffa9a9;background:#451a20;border-color:#aa4c56}
+h3{font-size:1.6rem;font-weight:650;letter-spacing:-.04em;margin:1.5rem 0 .5rem}
+.terminal{border:1px solid var(--edge);border-radius:6px;overflow:hidden;background:#10090a;font-size:.86rem}
+.terminal-bar{background:#281719;border-bottom:1px solid var(--edge);padding:.65rem 1rem;color:#cba1a3;font-size:.75rem;letter-spacing:.09em}
+.terminal-bar span{color:#b3565f}.output{padding:1.35rem;min-height:205px}.output strong{display:block;margin-bottom:1rem;color:#ffa8a9}.line{color:#d1b6b6;margin:.35rem 0}.result{margin-top:1rem;color:var(--red)}
 .build .primary{margin-top:1.5rem}.build p a{text-decoration:underline;text-underline-offset:3px}
 footer{padding:1.6rem 0 2rem;color:#c1a0a1;font-size:.85rem}footer .logo{color:var(--ink)}
 :focus-visible{outline:2px solid #ffb3b3;outline-offset:4px}
