@@ -50,3 +50,5 @@ footer{padding:1.6rem 0 2rem;color:#c1a0a1;font-size:.85rem}footer .logo{color:v
 :focus-visible{outline:2px solid #ffb3b3;outline-offset:4px}
 @media(max-width:780px){.hero,.labgrid{grid-template-columns:1fr}.hero{gap:2.5rem}.scope{width:min(100%,560px)}nav{gap:1.15rem}.labgrid{gap:2rem}.engines{justify-content:flex-start}.engines .mono{width:100%}.lab,.build{padding:3.2rem 0}.hero{padding:3.25rem 0}.intro{max-width:52ch}}
 @media(max-width:460px){header{min-height:69px}.docs{display:none}.shell{width:90%}h1{font-size:clamp(4.1rem,17vw,5.2rem)}footer .mono{display:none}.instrument,figcaption{padding:.65rem}.engines{font-size:.95rem}}
+
+.lab .lab-intro{margin:-.6rem 0 2rem;max-width:65ch}.labgrid>*{min-width:0}.lab pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:23rem;overflow:auto;line-height:1.6;color:var(--muted)}.terminal details{border-top:1px solid var(--edge);padding:1rem}.terminal summary{color:#ffa8a9;cursor:pointer}.terminal details pre{margin-top:1rem}

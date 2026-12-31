@@ -1,0 +1,127 @@
+[
+  {
+    "cmd": "scan",
+    "title": "Take its vitals.",
+    "text": "Nine model files across five roots. A full hash scan took 0.38 seconds in this sandbox. The warm pass took 0.01.",
+    "examples": [
+      "clot scan",
+      "clot scan --hash --sha256 --concurrency 4",
+      "clot scan --path /path/to/models --no-index --json",
+      "clot scan --rebuild",
+      "clot scan --watch"
+    ],
+    "output": "clot: scanned 5 root(s), found 9 model(s)\nclot: hashing 9 file(s) (unique physical inodes)...\nScan complete: 9 model(s), 1.36 GiB\nHashed: 9 (9 unique on disk), Skipped (mid-scan change): 0, Diagnostics: 6\n  [ollama] /tmp/clot-real-demo.zr7Nxl/ollama (ok, 1 file(s))\n  [lmstudio] /tmp/clot-real-demo.zr7Nxl/lmstudio/models (ok, 2 file(s))\n  [huggingface] /tmp/clot-real-demo.zr7Nxl/hf_cache/hub (ok, 2 file(s))\n  [llamacpp] /tmp/clot-real-demo.zr7Nxl/llamacpp (ok, 2 file(s))\n  [custom] /tmp/clot-real-demo.zr7Nxl/custom (ok, 2 file(s))\n  [info:unreferenced_ollama_blob] .../ollama/blobs/sha256-5858e07f...\n  [warn:broken_symlink] .../custom/bad/broken_link.gguf: broken symlink or missing target: No such file or directory\n  [warn:malformed_gguf] .../custom/bad/truncated_payload.gguf: tensor data extends past EOF (requires 105454432 bytes, file size is 2097152)\nreal 0.38   # warm cache re-scan: real 0.01"
+  },
+  {
+    "cmd": "list",
+    "title": "Meet the usual suspects.",
+    "text": "One inventory catches a renamed assistant and a partial download alongside the healthy weights.",
+    "examples": [
+      "clot list --sort size",
+      "clot list --engine lmstudio --format gguf --min-size 1073741824 --json",
+      "clot list --path /path/to/models"
+    ],
+    "output": "Models (9, total 1.36 GiB):\n  huggingface | gguf [Q4_K_M] | 100.56 MiB | bartowski/SmolLM2-135M-Instruct-GGUF | .../SmolLM2-135M-Instruct-Q4_K_M.gguf\n  lmstudio    | gguf [Q4_K_M] | 100.56 MiB | bartowski/SmolLM2-135M-Instruct-GGUF | .../SmolLM2-135M-Instruct-Q4_K_M.gguf\n  lmstudio    | gguf [Q8_0]   | 138.10 MiB | bartowski/SmolLM2-135M-Instruct-GGUF | .../SmolLM2-135M-Instruct-Q8_0.gguf\n  llamacpp    | gguf [Q4_K_M] | 100.56 MiB | bartowski_SmolLM2-135M-Instruct-GGUF_SmolLM2-135M-Instruct-Q4_K_M | ...\n  ollama      | gguf [Q4_K_M] | 100.56 MiB | library/smollm2-demo | .../ollama/blobs/sha256-2e8040ce...\n  custom      | gguf [Q4_K_M] | 100.56 MiB | my-fast-assistant | .../custom/renamed/my-fast-assistant.gguf\n  custom      | gguf [malformed] | 2.00 MiB | truncated_payload | .../custom/bad/truncated_payload.gguf\n  huggingface | gguf [Q4_K_M] | 378.32 MiB | unsloth/Qwen3-0.6B-GGUF | .../Qwen3-0.6B-Q4_K_M.gguf\n  llamacpp    | gguf [Q4_K_M] | 378.32 MiB | unsloth_Qwen3-0.6B-GGUF_Qwen3-0.6B-Q4_K_M | ..."
+  },
+  {
+    "cmd": "inspect",
+    "title": "Look under the skull.",
+    "text": "Same Qwen3 weights, different context window. Watch the KV cache estimate shrink.",
+    "examples": [
+      "clot inspect /path/to/model.gguf",
+      "clot inspect /path/to/model.gguf --ctx 8192 --kv-bits 8 --batch 256 --tensors --json",
+      "clot inspect /path/to/model.safetensors --tensors",
+      "clot inspect /path/to/model.onnx",
+      "clot inspect /path/to/mlx-model-dir --json",
+      "clot inspect blake3:<64-hex>"
+    ],
+    "output": "GGUF Inspect: .../unsloth_Qwen3-0.6B-GGUF_Qwen3-0.6B-Q4_K_M.gguf\n  Name: Qwen3-0.6B | Arch: qwen3 | GGUF v3 | Quant: Q4_K_M\n  Size: 378.32 MiB | Tensors: 310 | Params: 596049920 | Data offset: 5952192\n  Memory Estimate (5.03 GiB total):\n    Weights:          378.32 MiB\n    KV cache (exact GQA): 4.37 GiB (ctx=40960, KV=16-bit, batch=512)\n    Runtime overhead: 293.83 MiB (256.00 MiB + 10% weights)\n  # With --ctx 4096 --kv-bits 8:\n    Memory Estimate (896.16 MiB total) | KV cache (exact GQA): 224.00 MiB"
+  },
+  {
+    "cmd": "duplicates",
+    "title": "Catch the twins.",
+    "text": "Five SmolLM2 copies and two Qwen3 copies formed two groups. The Q8_0 quant stayed separate.",
+    "examples": [
+      "clot duplicates",
+      "clot duplicates --live --concurrency 4 --json",
+      "clot duplicates --path /path/to/models"
+    ],
+    "output": "Found both true duplicate groups (780.60 MiB), kept Q8_0 strictly separate from Q4_K_M"
+  },
+  {
+    "cmd": "storage",
+    "title": "Read the damage.",
+    "text": "Compare indexed physical storage before and after sharing. Backup files can still occupy disk blocks.",
+    "examples": [
+      "clot storage",
+      "clot storage --live --json",
+      "clot storage --path /path/to/models"
+    ],
+    "output": "Storage BEFORE: Logical 1.36 GiB | Unique physical 1.36 GiB | Hard-link saved 0 B | Recoverable 780.60 MiB\nStorage AFTER:  Logical 1.36 GiB | Unique physical 1.07 GiB | Hard-link saved 301.70 MiB | Recoverable 478.89 MiB"
+  },
+  {
+    "cmd": "share",
+    "title": "Give four paths one pulse.",
+    "text": "The dry run skipped all five candidates. With explicit aliasing enabled, three writable copies joined the Ollama inode. Ollama served the same response afterward.",
+    "examples": [
+      "clot share",
+      "clot share --apply --keep-backup",
+      "clot share --blake3 <64-hex> --symlink --apply"
+    ],
+    "output": "# BEFORE: 4 separate inodes (nlink=1 each)\nino=83441281 nlink=1 .../ollama/blobs/sha256-2e8040ce...\nino=83441255 nlink=1 .../lmstudio/.../SmolLM2-135M-Instruct-Q4_K_M.gguf\nino=83441264 nlink=1 .../llamacpp/bartowski_SmolLM2-...-Q4_K_M.gguf\nino=83441266 nlink=1 .../custom/renamed/my-fast-assistant.gguf\nStorage BEFORE: Logical 1.36 GiB | Unique physical 1.36 GiB | Hard-link saved 0 B | Recoverable 780.60 MiB\n\n# Default dry-run (safe): skips all 5 until --allow-mutable-alias is explicitly passed\nShare plan (dry-run): planned=0, applied=0, skipped=5, failed=0, saved=0 B (logical upper bound)\n\n# AFTER: clot share --apply --allow-mutable-alias --keep-backup\n  [applied] LmStudio->Ollama (105454432 B) | warn=aliasing immutable Ollama/HF blob into writable engine (lmstudio)\n  [applied] LlamaCpp->Ollama (105454432 B) | warn=aliasing immutable Ollama/HF blob into writable engine (llamacpp)\n  [applied] Custom->Ollama   (105454432 B) | warn=aliasing immutable Ollama/HF blob into writable engine (custom)\n  [skipped] HuggingFace->Ollama   (105454432 B) | reason=refusing to overwrite content-addressed Ollama/Hugging Face blob in place\n  [skipped] HuggingFace->LlamaCpp (396705472 B) | reason=refusing to overwrite content-addressed Ollama/Hugging Face blob in place\n\n# Inodes AFTER: all 4 engines share ONE physical inode (83441281, nlink=4)!\nino=83441281 nlink=4 .../ollama/blobs/sha256-2e8040ce...\nino=83441281 nlink=4 .../lmstudio/.../SmolLM2-135M-Instruct-Q4_K_M.gguf\nino=83441281 nlink=4 .../llamacpp/bartowski_SmolLM2-...-Q4_K_M.gguf\nino=83441281 nlink=4 .../custom/renamed/my-fast-assistant.gguf\nStorage AFTER:  Logical 1.36 GiB | Unique physical 1.07 GiB | Hard-link saved 301.70 MiB | Recoverable 478.89 MiB\n\n# Real disk usage drop on single --prune-backup re-share:\ndu -sk BEFORE prune: 1433348\ndu -sk AFTER prune:  1330368   (-102,980 KiB / -100.56 MiB immediately reclaimed on disk!)\n\nBEFORE_RESPONSE: \"That's a great question!\"   done=True  eval_count=7\nAFTER_RESPONSE:  \"That's a great question!\"   done=True  eval_count=7"
+  },
+  {
+    "cmd": "rollback",
+    "title": "Undo the transfusion.",
+    "text": "Restore the original inode from its backup. A second rollback of the same transaction is refused.",
+    "examples": [
+      "clot rollback <tx_id>"
+    ],
+    "output": "# rollback (restores original distinct inode atomically)\nRollback share-...0001: status=rolled_back, mode=backup_inode_swap, backup_removed=true\n  Hard-link shared saved: 301.70 MiB -> 201.13 MiB\nDouble rollback: RC=1 (transaction was already rolled back)"
+  },
+  {
+    "cmd": "move",
+    "title": "Change wards.",
+    "text": "The cross-volume move copied 100.56 MiB. Compare the recorded SHA-256 checksums on either side.",
+    "examples": [
+      "clot move /path/to/model.gguf /mnt/models/",
+      "clot move /path/to/model.gguf /mnt/models/ --apply"
+    ],
+    "output": "# move guardrails + same-FS + real cross-volume APFS EXDEV (dev 16777234 -> 16777239)\nMove Ollama blob: RC=1 (refusing to move individual Ollama/Hugging Face managed file)\nSame-FS move: mode=same_fs_link, total=100.56 MiB, index_updated=true\nEXDEV without --break-hardlink: RC=1 (source is hard-linked (nlink > 1)...)\nEXDEV with --break-hardlink:    RC=0, mode=cross_fs_copy, total=100.56 MiB, index_updated=true\n  SHA-256 before = 2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d\n  SHA-256 after  = 2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d"
+  },
+  {
+    "cmd": "verify",
+    "title": "Find the single bad byte.",
+    "text": "A missing volume, a truncated file, and one flipped byte each left a different trace.",
+    "examples": [
+      "clot verify --all",
+      "clot verify --quick",
+      "clot verify /path/to/model.gguf --json",
+      "clot verify --watch"
+    ],
+    "output": "# verify (--all detects malformed + unmounted drive; tamper test catches 1-byte flip)\nVerify: checked=9, ok=7, missing=1, modified=0, hash_mismatch=0, gguf_invalid=1   (RC=1)\n  [FAIL:gguf_invalid] .../custom/bad/truncated_payload.gguf: tensor data extends past EOF\n  [FAIL:missing]      .../vol2/moved.gguf: file does not exist\nTamper (1-byte flip at offset 2,000,000): RC=1\n  [FAIL:modified]      modified timestamp changed\n  [FAIL:hash_mismatch] BLAKE3 mismatch\n  [FAIL:hash_mismatch] SHA-256 mismatch against indexed digest"
+  },
+  {
+    "cmd": "doctor",
+    "title": "Page the disk doctor.",
+    "text": "A broken symlink earned the only warning in this health check.",
+    "examples": [
+      "clot doctor",
+      "clot doctor --min-free-bytes 10737418240 --json",
+      "clot doctor --path /path/to/custom_models"
+    ],
+    "output": "# doctor\nDoctor status: warn (10 ok, 1 warn, 0 error)\n  [warn] traversal:broken_symlink .../custom/bad/broken_link.gguf\n  [ok]   runtime_capabilities: experimental pre-alpha clot 0.3.2 (Blood 0.0.25), scheduler_width=10, hashes=unaudited BLAKE3/SHA256 (integrity-only, non-cryptographic)"
+  },
+  {
+    "cmd": "config",
+    "title": "Set the rounds.",
+    "text": "Register custom model folders and validate the configuration. Adding the same directory twice leaves one entry.",
+    "examples": [
+      "clot config init              # create default config (refuses overwrite without --force)",
+      "clot config show --json       # print resolved config path and active settings",
+      "clot config add-dir /models   # normalize and append a custom directory (deduplicated)",
+      "clot config validate --json   # validate JSON, schema_version, and directory existence"
+    ],
+    "output": "Initialized config: /tmp/clot-real-demo.zr7Nxl/config/clot.json (schema_version=1)\nAdded custom directory '/tmp/clot-real-demo.zr7Nxl/custom' to /tmp/clot-real-demo.zr7Nxl/config/clot.json\nDirectory '/tmp/clot-real-demo.zr7Nxl/custom' is already configured in /tmp/clot-real-demo.zr7Nxl/config/clot.json\nConfig valid: /tmp/clot-real-demo.zr7Nxl/config/clot.json (present, 0 warning(s))"
+  }
+]
